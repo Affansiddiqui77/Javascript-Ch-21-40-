@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>String Methods Assignment</title>
+</head>
+<body>
+<script>
+// Q1
+var firstName = prompt("Q1: Enter your first name:");
+var lastName = prompt("Q1: Enter your last name:");
+var fullName = firstName + " " + lastName;
+alert("Hello, " + fullName + "!");
+
+// Q2
+var phone = prompt("Q2: What is your favorite mobile phone model?");
+console.log("Q2: Length of your input: " + phone.length);
+
+// Q3
+var word = "Pakistani";
+console.log("Q3: Index of n: " + word.indexOf("n"));
+
+// Q4
+var text = "Hello World";
+console.log("Q4: Last index of l: " + text.lastIndexOf("l"));
+
+// Q5
+console.log("Q5: Character at index 3: " + word.charAt(3));
+
+// Q6 (concat() is not taught in ch 1-25, so + is used)
+var fullName2 = firstName + " " + lastName;
+alert("Q6: Hello, " + fullName2 + "!");
+
+// Q7
+var city = "Hyderabad";
+console.log("Q7: " + city.replace("Hyder", "Islam"));
+
+// Q8
+var message = "Ali and Sami are best friends. They play cricket and football together.";
+console.log("Q8: " + message.replace(/and/g, "&"));
+
+// Q9
+var str9 = "472";
+var num9 = str9 * 1;
+console.log("Q9: Before: " + str9 + " (" + typeof str9 + "), After: " + num9 + " (" + typeof num9 + ")");
+
+// Q10
+var input10 = prompt("Q10: Enter some text:");
+console.log("Q10: " + input10.toUpperCase());
+
+// Q11
+var input11 = prompt("Q11: Enter some text:");
+var titleCase = "";
+for (var i = 0; i < input11.length; i++) {
+  var c11 = input11.charAt(i);
+  if (i === 0 || input11.charAt(i - 1) === " ") {
+    titleCase = titleCase + c11.toUpperCase();
+  } else {
+    titleCase = titleCase + c11.toLowerCase();
+  }
+}
+console.log("Q11: " + titleCase);
+
+// Q12
+var num12 = 35.36;
+var str12 = num12 + "";
+console.log("Q12: " + str12.replace(".", ""));
+
+// Q13
+var username = prompt("Q13: Enter a username:");
+for (var attempt = 0; attempt < 1000; attempt++) {
+  var validUser = true;
+  for (var i = 0; i < username.length; i++) {
+    var c13 = username.charAt(i);
+    if (c13 === "@" || c13 === "." || c13 === "," || c13 === "!") {
+      validUser = false;
+      break;
+    }
+  }
+  if (validUser === true) {
+    break;
+  }
+  username = prompt("Invalid username! Do not use @ . , ! - enter a valid username:");
+}
+console.log("Q13: Username accepted: " + username);
+
+// Q14
+var A = ["cake", "apple pie", "cookie", "chips", "patties"];
+var item = prompt("Q14: Which item are you looking for?");
+var search = item.toLowerCase();
+var found = false;
+for (var i = 0; i < A.length; i++) {
+  if (A[i].toLowerCase() === search) {
+    found = true;
+    break;
+  }
+}
+if (found === true) {
+  alert(item + " is available in the list.");
+} else {
+  alert(item + " is not available in the list.");
+}
+
+// Q15
+var digits = "0123456789";
+var letters = "abcdefghijklmnopqrstuvwxyz";
+var password = prompt("Q15: Enter a password:");
+for (var attempt = 0; attempt < 1000; attempt++) {
+  var hasLetter = false;
+  var hasNumber = false;
+  for (var i = 0; i < password.length; i++) {
+    var c15 = password.charAt(i).toLowerCase();
+    if (digits.indexOf(c15) !== -1) {
+      hasNumber = true;
+    } else if (letters.indexOf(c15) !== -1) {
+      hasLetter = true;
+    }
+  }
+  var startsWithNumber = digits.indexOf(password.charAt(0)) !== -1;
+  if (password.length >= 6 && hasLetter && hasNumber && startsWithNumber === false) {
+    break;
+  }
+  password = prompt("Invalid password! Needs letters and numbers, must not start with a number, min 6 characters. Try again:");
+}
+console.log("Q15: Password accepted");
+
+// Q16 (split() is not taught in ch 1-25, so the array is built with a loop)
+var university = "University of Karachi";
+var parts = [];
+var currentWord = "";
+for (var i = 0; i < university.length; i++) {
+  var c16 = university.charAt(i);
+  if (c16 === " ") {
+    parts.push(currentWord);
+    currentWord = "";
+  } else {
+    currentWord = currentWord + c16;
+  }
+}
+parts.push(currentWord);
+console.log("Q16:");
+for (var i = 0; i < parts.length; i++) {
+  console.log("Element " + i + ": " + parts[i]);
+}
+
+// Q17
+var input17 = prompt("Q17: Enter some text:");
+console.log("Q17: Last character: " + input17.charAt(input17.length - 1));
+
+// Q18
+var sentence = "The quick brown fox jumps over the lazy dog";
+var lower = sentence.toLowerCase();
+var count = 0;
+for (var i = 0; i <= lower.length - 3; i++) {
+  if (lower.slice(i, i + 3) === "the") {
+    var startsWord = (i === 0 || lower.charAt(i - 1) === " ");
+    var endsWord = (i + 3 === lower.length || lower.charAt(i + 3) === " ");
+    if (startsWord && endsWord) {
+      count++;
+    }
+  }
+}
+console.log("Q18: Occurrences of 'the': " + count);
+</script>
+</body>
+</html>
