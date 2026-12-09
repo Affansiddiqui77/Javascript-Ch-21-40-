@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Assignment 35-38</title>
+</head>
+
+<body>
+
+    <h1>JavaScript Assignment 35-38</h1>
+
+    <script>
+
+        // Q1
+
+        function showDateTime() {
+            var currentDate = new Date();
+            console.log("Q1: " + currentDate);
+        }
+
+        showDateTime();
+
+
+        // Q2. 
+
+        function greetUser(firstName, lastName) {
+            console.log("Q2: Hello " + firstName + " " + lastName);
+        }
+
+        var firstName = prompt("Enter your first name:");
+        var lastName = prompt("Enter your last name:");
+
+        greetUser(firstName, lastName);
+
+
+        // Q3. 
+
+        function addNumbers(num1, num2) {
+            return num1 + num2;
+        }
+
+        var number1 = Number(prompt("Enter first number:"));
+        var number2 = Number(prompt("Enter second number:"));
+
+        var sum = addNumbers(number1, number2);
+
+        console.log("Q3: Sum = " + sum);
+
+
+        // Q4. 
+
+        function calculator(num1, num2, operator) {
+
+            if (operator === "+") {
+                return num1 + num2;
+            }
+            else if (operator === "-") {
+                return num1 - num2;
+            }
+            else if (operator === "*") {
+                return num1 * num2;
+            }
+            else if (operator === "/") {
+                return num1 / num2;
+            }
+            else {
+                return "Invalid operator";
+            }
+        }
+
+        var num1 = Number(prompt("Enter first number:"));
+        var num2 = Number(prompt("Enter second number:"));
+        var operator = prompt("Enter operator (+, -, *, /):");
+
+        console.log("Q4: Result = " + calculator(num1, num2, operator));
+
+
+        // Q5. 
+
+        function square(number) {
+            return number * number;
+        }
+
+        console.log("Q5: Square = " + square(5));
+
+
+        // Q6. 
+
+        function factorial(number) {
+
+            var result = 1;
+
+            if (number < 0) {
+                return "Factorial is not defined for negative numbers";
+            }
+
+            for (var i = 1; i <= number; i++) {
+                result = result * i;
+            }
+
+            return result;
+        }
+
+        console.log("Q6: Factorial = " + factorial(5));
+
+
+        // Q7
+
+        function counting(start, end) {
+
+            if (start <= end) {
+
+                for (var i = start; i <= end; i++) {
+                    console.log("Q7: " + i);
+                }
+
+            }
+            else {
+
+                for (var i = start; i >= end; i--) {
+                    console.log("Q7: " + i);
+                }
+
+            }
+        }
+
+        counting(1, 10);
+
+
+        // Q8. 
+
+        function calculateHypotenuse(base, perpendicular) {
+
+            function calculateSquare(number) {
+                return number * number;
+            }
+
+            var baseSquare = calculateSquare(base);
+            var perpendicularSquare = calculateSquare(perpendicular);
+
+            var hypotenuse = Math.sqrt(baseSquare + perpendicularSquare);
+
+            return hypotenuse;
+        }
+
+        var base = Number(prompt("Enter base:"));
+        var perpendicular = Number(prompt("Enter perpendicular:"));
+
+        console.log("Q8: Hypotenuse = " +
+            calculateHypotenuse(base, perpendicular));
+
+
+        // Q9. 
+
+        function calculateArea(width, height) {
+            return width * height;
+        }
+        console.log("Q9 (i): Area = " + calculateArea(5, 10));
+        var width = 8;
+        var height = 12;
+
+        console.log("Q9 (ii): Area = " + calculateArea(width, height));
+
+
+        // Q10. 
+
+        function checkPalindrome(word) {
+
+            word = word.toLowerCase();
+
+            for (var i = 0; i < word.length / 2; i++) {
+
+                if (word.charAt(i) !== word.charAt(word.length - 1 - i)) {
+                    return "Not a Palindrome";
+                }
+
+            }
+
+            return "Palindrome";
+        }
+
+        console.log("Q10: " + checkPalindrome("madam"));
+
+
+        // Q11. 
+
+        function capitalizeWords(string) {
+
+            var result = "";
+            var newWord = true;
+
+            for (var i = 0; i < string.length; i++) {
+
+                if (string.charAt(i) === " ") {
+
+                    result = result + " ";
+                    newWord = true;
+
+                }
+                else {
+
+                    if (newWord === true) {
+                        result = result + string.charAt(i).toUpperCase();
+                        newWord = false;
+                    }
+                    else {
+                        result = result + string.charAt(i).toLowerCase();
+                    }
+
+                }
+
+            }
+
+            return result;
+        }
+
+        console.log("Q11: " + capitalizeWords("the quick brown fox"));
+
+
+        // Q12. 
+
+        function findLongestWord(string) {
+
+            var currentWord = "";
+            var longestWord = "";
+
+            for (var i = 0; i < string.length; i++) {
+
+                if (string.charAt(i) !== " ") {
+
+                    currentWord = currentWord + string.charAt(i);
+
+                }
+                else {
+
+                    if (currentWord.length > longestWord.length) {
+                        longestWord = currentWord;
+                    }
+
+                    currentWord = "";
+
+                }
+
+            }
+
+            if (currentWord.length > longestWord.length) {
+                longestWord = currentWord;
+            }
+
+            return longestWord;
+        }
+
+        console.log("Q12: " +
+            findLongestWord("Web Development Tutorial"));
+
+
+        // Q13. 
+
+        function countLetter(string, letter) {
+
+            var count = 0;
+
+            string = string.toLowerCase();
+            letter = letter.toLowerCase();
+
+            for (var i = 0; i < string.length; i++) {
+
+                if (string.charAt(i) === letter) {
+                    count++;
+                }
+
+            }
+
+            return count;
+        }
+
+        console.log("Q13: " +
+            countLetter("JSResourceS.com", "o"));
+
+
+        // Q14. 
+
+        function calcCircumference(radius) {
+
+            var circumference = 2 * 3.14 * radius;
+
+            console.log("Q14: The circumference is " + circumference);
+
+        }
+
+        function calcArea(radius) {
+
+            var area = 3.14 * radius * radius;
+
+            console.log(" The area is " + area);
+
+        }
+
+        var radius = 5;
+
+        calcCircumference(radius);
+        calcArea(radius);
+
+    </script>
+
+</body>
+
+</html>
