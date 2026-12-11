@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Functions, Switch, While Assignment</title>
+</head>
+<body>
+<script>
+// ---------- Q1: power(a, b) ----------
+function power(a, b) {
+  var result = 1;
+  var count = 0;
+  while (count < b) {
+    result = result * a;
+    count++;
+  }
+  return result;
+}
+var base = parseInt(prompt("Q1: Enter a (base):"));
+var exponent = parseInt(prompt("Q1: Enter b (exponent, whole number):"));
+console.log("Q1: " + base + " raised to " + exponent + " = " + power(base, exponent));
+
+// ---------- Q2: leap year ----------
+function isLeapYear(year) {
+  if ((year % 4 === 0 && year % 100 !== 0) || year % 400 === 0) {
+    return true;
+  }
+  return false;
+}
+var year = parseInt(prompt("Q2: Enter a year:"));
+if (isLeapYear(year)) {
+  console.log("Q2: " + year + " is a leap year");
+} else {
+  console.log("Q2: " + year + " is not a leap year");
+}
+
+// ---------- Q3: area of triangle (2 functions) ----------
+function semiPerimeter(a, b, c) {
+  return (a + b + c) / 2;
+}
+function triangleArea(a, b, c) {
+  var s = semiPerimeter(a, b, c);
+  return Math.sqrt(s * (s - a) * (s - b) * (s - c));
+}
+var sideA = parseFloat(prompt("Q3: Enter side a:"));
+var sideB = parseFloat(prompt("Q3: Enter side b:"));
+var sideC = parseFloat(prompt("Q3: Enter side c:"));
+console.log("Q3: Area of triangle = " + triangleArea(sideA, sideB, sideC).toFixed(2));
+
+// ---------- Q4: average and percentage (3 functions) ----------
+function average(m1, m2, m3) {
+  return (m1 + m2 + m3) / 3;
+}
+function percentage(m1, m2, m3) {
+  return (m1 + m2 + m3) / 300 * 100;   // each subject is out of 100
+}
+function mainFunction(m1, m2, m3) {
+  var avg = average(m1, m2, m3);
+  var per = percentage(m1, m2, m3);
+  console.log("Q4: Average = " + avg.toFixed(2));
+  console.log("Q4: Percentage = " + per.toFixed(2) + "%");
+}
+var mark1 = parseFloat(prompt("Q4: Enter marks of subject 1 (out of 100):"));
+var mark2 = parseFloat(prompt("Q4: Enter marks of subject 2 (out of 100):"));
+var mark3 = parseFloat(prompt("Q4: Enter marks of subject 3 (out of 100):"));
+mainFunction(mark1, mark2, mark3);
+
+// ---------- Q5: custom indexOf (single character) ----------
+function myIndexOf(text, character) {
+  for (var i = 0; i < text.length; i++) {
+    if (text.charAt(i) === character) {
+      return i;
+    }
+  }
+  return -1;
+}
+var q5Text = prompt("Q5: Enter some text:");
+var q5Char = prompt("Q5: Enter a single character to find:");
+console.log("Q5: myIndexOf = " + myIndexOf(q5Text, q5Char) + ", built-in indexOf = " + q5Text.indexOf(q5Char));
+
+// ---------- Q6: delete all vowels (max 25 characters) ----------
+function deleteVowels(sentence) {
+  var vowels = "aeiou";
+  var result = "";
+  var i = 0;
+  while (i < sentence.length) {
+    var ch = sentence.charAt(i);
+    if (vowels.indexOf(ch.toLowerCase()) === -1) {
+      result = result + ch;
+    }
+    i++;
+  }
+  return result;
+}
+var sentence6 = prompt("Q6: Enter a sentence (max 25 characters):");
+if (sentence6.length > 25) {
+  console.log("Q6: Sentence is longer than 25 characters");
+} else {
+  console.log("Q6: Without vowels: " + deleteVowels(sentence6));
+}
+
+// ---------- Q7: two vowels in succession (switch) ----------
+function isVowel(ch) {
+  switch (ch.toLowerCase()) {
+    case "a":
+    case "e":
+    case "i":
+    case "o":
+    case "u":
+      return true;
+    default:
+      return false;
+  }
+}
+function countVowelPairs(line) {
+  var count = 0;
+  var pairs = "";
+  for (var i = 0; i < line.length - 1; i++) {
+    if (isVowel(line.charAt(i)) && isVowel(line.charAt(i + 1))) {
+      count++;
+      pairs = pairs + line.slice(i, i + 2) + " ";
+    }
+  }
+  console.log("Q7: Pairs found: " + pairs);
+  return count;
+}
+var line7 = "Pleases read this application and give me gratuity";
+console.log("Q7: Number of two-vowel occurrences = " + countVowelPairs(line7));
+
+// ---------- Q8: distance conversions (4 functions) ----------
+function toMeters(km) {
+  return km * 1000;
+}
+function toFeet(km) {
+  return km * 3280.84;
+}
+function toInches(km) {
+  return km * 39370.1;
+}
+function toCentimeters(km) {
+  return km * 100000;
+}
+var km = parseFloat(prompt("Q8: Enter distance between two cities in km:"));
+console.log("Q8: " + km + " km = " + toMeters(km).toFixed(2) + " meters");
+console.log("Q8: " + km + " km = " + toFeet(km).toFixed(2) + " feet");
+console.log("Q8: " + km + " km = " + toInches(km).toFixed(2) + " inches");
+console.log("Q8: " + km + " km = " + toCentimeters(km).toFixed(2) + " centimeters");
+
+// ---------- Q9: overtime pay ----------
+function overtimePay(hoursWorked) {
+  if (hoursWorked > 40) {
+    return (hoursWorked - 40) * 12;
+  }
+  return 0;
+}
+var hours;
+do {
+  hours = parseInt(prompt("Q9: Enter hours worked (whole number):"));
+} while (!(hours >= 0));
+console.log("Q9: Overtime pay = Rs. " + overtimePay(hours).toFixed(2));
+
+// ---------- Q10: currency notes (10, 50, 100) ----------
+function countNotes(amount) {
+  var hundreds = Math.floor(amount / 100);
+  var remaining = amount - hundreds * 100;
+  var fifties = Math.floor(remaining / 50);
+  remaining = remaining - fifties * 50;
+  var tens = Math.floor(remaining / 10);
+  console.log("Q10: Notes of 100 = " + hundreds);
+  console.log("Q10: Notes of 50 = " + fifties);
+  console.log("Q10: Notes of 10 = " + tens);
+}
+var amount;
+do {
+  amount = parseInt(prompt("Q10: Enter amount to withdraw (in hundreds, e.g. 800):"));
+} while (!(amount > 0) || amount % 10 !== 0);
+countNotes(amount);
+</script>
+</body>
+</html>
